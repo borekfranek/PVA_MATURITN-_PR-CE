@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="NVIDIA Gaming">
+    <link rel="stylesheet" href="css/style.css">
+    <title>NVIDIA a Gaming</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Hlavička obsahuje místo pro logo a hlavní menu. -->
+        <header class="header">
+            <a class="brand" href="#domu" aria-label="NVIDIA Gaming, úvodní stránka">
+                <span class="logo-placeholder" aria-hidden="true"></span>
+            </a>
+
+            <nav class="navbar" id="main-navigation" aria-label="Hlavní navigace">
+                <ul class="nav-links">
+                    <li><a href="#domu">NVIDIA Gaming</a></li>
+                    <li><a href="#produkty">GeForce RTX</a></li>
+                    <li><a href="#novinky">Hry</a></li>
+                </ul>
+            </nav>
+
+            <!-- Tlačítko se zobrazí na menších obrazovkách. -->
+            <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" aria-label="Otevřít navigaci">
+                <span></span>
+                <span></span>
+            </button>
+        </header>
+
+        <main>
+            <!-- Úvodní část stránky. -->
+            <section class="hero" id="domu" aria-labelledby="hero-title">
+                <div class="hero-content">
+                    <h1 id="hero-title">NVIDIA Gaming</h1>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#produkty">GeForce RTX</a>
+                        <a class="text-link" href="#novinky">Hry</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Názvy her a herních technologií. -->
+            <div class="page-content">
+                <aside class="sidebar glass-panel" id="novinky" aria-labelledby="news-title">
+                    <h2 id="news-title">Hry</h2>
+                    <ul class="news-list">
+                        <li><a href="#produkty">Cyberpunk 2077</a></li>
+                        <li><a href="#produkty">Alan Wake 2</a></li>
+                        <li><a href="#produkty">Hogwarts Legacy</a></li>
+                    </ul>
+                </aside>
+
+                <section class="content" id="produkty" aria-labelledby="technology-title">
+                    <div class="content-heading">
+                        <h2 id="technology-title">GeForce RTX</h2>
+                    </div>
+
+                    <!-- Každá karta obsahuje název jedné technologie. -->
+                    <div class="features">
+                        <article class="feature glass-panel">
+                            <div class="feature-icon" aria-hidden="true">◈</div>
+                            <h3>Ray Tracing</h3>
+                        </article>
+                        <article class="feature glass-panel">
+                            <div class="feature-icon" aria-hidden="true">◉</div>
+                            <h3>DLSS</h3>
+                        </article>
+                        <article class="feature glass-panel">
+                            <div class="feature-icon" aria-hidden="true">⌁</div>
+                            <h3>NVIDIA Reflex</h3>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>
