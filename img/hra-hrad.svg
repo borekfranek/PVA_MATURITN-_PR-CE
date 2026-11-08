@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="Ilustrace: hrad na kopci v noci s rozsvícenými okny a kouzelnými jiskrami">
+  <!-- Ilustrace pro kartu Hogwarts Legacy – hrad na kopci a kouzelné jiskry -->
+  <defs>
+    <linearGradient id="obloha" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060B1A"/>
+      <stop offset="1" stop-color="#1A2B3E"/>
+    </linearGradient>
+    <radialGradient id="jiskra">
+      <stop offset="0" stop-color="#C4F266"/>
+      <stop offset="1" stop-color="#84D100" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="240" fill="url(#obloha)"/>
+
+  <!-- hvězdy -->
+  <g fill="#F4F7F2">
+    <circle cx="30" cy="24" r="1.2"/><circle cx="88" cy="50" r="1"/><circle cx="140" cy="18" r="1.4"/>
+    <circle cx="214" cy="36" r="1"/><circle cx="262" cy="14" r="1.2"/><circle cx="350" cy="70" r="1"/>
+    <circle cx="380" cy="20" r="1.3"/><circle cx="60" cy="90" r="1"/>
+  </g>
+
+  <!-- měsíc: dva kruhy přes sebe udělají srpek -->
+  <circle cx="330" cy="40" r="20" fill="#F2F0D8"/>
+  <circle cx="340" cy="34" r="18" fill="#0A1222"/>
+
+  <!-- hory v pozadí -->
+  <path d="M0 190L70 120 130 170 200 110 270 168 330 126 400 180V240H0z" fill="#121D2C"/>
+
+  <!-- hrad -->
+  <g fill="#070B12">
+    <path d="M110 200V150h180v50z"/>
+    <rect x="128" y="112" width="26" height="90"/>
+    <path d="M124 114L141 72 158 114z"/>
+    <rect x="186" y="90" width="30" height="110"/>
+    <path d="M182 92L201 40 220 92z"/>
+    <rect x="246" y="120" width="24" height="80"/>
+    <path d="M242 122L258 86 274 122z"/>
+    <!-- cimbuří -->
+    <path d="M110 150v-8h10v8h10v-8h10v8h40v-8h10v8h40v-8h10v8h10v-8h10v8"/>
+  </g>
+  <!-- teplá světla v oknech -->
+  <g fill="#FFC66B">
+    <rect x="138" y="128" width="6" height="10" rx="3"/>
+    <rect x="198" y="106" width="6" height="12" rx="3"/>
+    <rect x="198" y="134" width="6" height="12" rx="3"/>
+    <rect x="254" y="138" width="6" height="10" rx="3"/>
+    <rect x="160" y="168" width="5" height="8" rx="2"/>
+    <rect x="232" y="166" width="5" height="8" rx="2"/>
+  </g>
+
+  <!-- kopec před hradem -->
+  <path d="M0 214Q200 180 400 214V240H0z" fill="#04070C"/>
+
+  <!-- kouzelné jiskry -->
+  <circle cx="90" cy="160" r="9" fill="url(#jiskra)"/>
+  <circle cx="320" cy="150" r="7" fill="url(#jiskra)"/>
+  <circle cx="300" cy="104" r="5" fill="url(#jiskra)"/>
+  <circle cx="64" cy="128" r="5" fill="url(#jiskra)"/>
+  <path d="M60 210Q120 150 90 160" fill="none" stroke="#84D100" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="3 5"/>
+</svg>

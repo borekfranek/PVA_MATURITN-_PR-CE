@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="Ilustrace: temný les v mlze, který prořezává kužel světla z baterky">
+  <!-- Ilustrace pro kartu Alan Wake 2 – noční les, mlha a baterka -->
+  <defs>
+    <linearGradient id="obloha" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#080D0C"/>
+      <stop offset="1" stop-color="#1B2622"/>
+    </linearGradient>
+    <linearGradient id="kuzel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFF4C2" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#FFF4C2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mlha" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9AA596" stop-opacity="0"/>
+      <stop offset="1" stop-color="#9AA596" stop-opacity=".35"/>
+    </linearGradient>
+    <radialGradient id="mesic">
+      <stop offset="0" stop-color="#E9EEDC" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#E9EEDC" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="rozmazani"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <rect width="400" height="240" fill="url(#obloha)"/>
+
+  <!-- měsíc se září -->
+  <circle cx="318" cy="48" r="60" fill="url(#mesic)"/>
+  <circle cx="318" cy="48" r="18" fill="#E9EEDC" opacity=".9"/>
+
+  <!-- vzdálené stromy -->
+  <g fill="#16211D">
+    <path d="M0 200L22 96 44 200z"/><path d="M34 200L60 80 86 200z"/>
+    <path d="M150 200L176 90 202 200z"/><path d="M230 200L254 100 278 200z"/>
+    <path d="M300 200L326 84 352 200z"/><path d="M350 200L376 104 400 200z"/>
+  </g>
+
+  <!-- kužel světla z baterky, trochu rozmazaný -->
+  <path d="M72 176L400 104V236z" fill="url(#kuzel)" filter="url(#rozmazani)"/>
+
+  <!-- bližší stromy (skoro černé), stojí před světlem -->
+  <g fill="#050807">
+    <path d="M96 210L124 70 152 210z"/>
+    <path d="M196 214L226 60 256 214z"/>
+    <path d="M330 216L356 96 382 216z"/>
+    <rect x="120" y="200" width="8" height="20"/>
+    <rect x="222" y="204" width="8" height="18"/>
+  </g>
+
+  <!-- zem a mlha přes celý obrázek -->
+  <rect y="210" width="400" height="30" fill="#050807"/>
+  <rect y="120" width="400" height="120" fill="url(#mlha)"/>
+
+  <!-- baterka -->
+  <circle cx="72" cy="176" r="5" fill="#FFF4C2"/>
+  <circle cx="72" cy="176" r="12" fill="#FFF4C2" opacity=".25"/>
+</svg>

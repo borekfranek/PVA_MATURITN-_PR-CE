@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="cs">
+<!-- head = věci pro prohlížeč, na stránce se nezobrazují -->
+<head>
+    <meta charset="UTF-8">
+    <!-- viewport: bez toho by se stránka na mobilu jen zmenšila jako na PC -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- noindex: školní projekt nemá být ve vyhledávačích -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Vidíš víc – školní koncept grafické komunikace pro herní technologie GeForce RTX (Ray Tracing, DLSS, Reflex).">
+    <!-- barva lišty prohlížeče na mobilu -->
+    <meta name="theme-color" content="#0A0E0A">
+    <title>Vidíš víc | GeForce RTX – školní projekt</title>
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+
+    <!-- písmo Inter z Google Fonts (když se nenačte, CSS použije Segoe UI nebo Arial) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap">
+
+    <!-- vlastní styly webu -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Malý skript hned v hlavičce: přidá na <html> třídu "js".
+         CSS podle ní ví, že JavaScript běží, a může schovat prvky pro animaci při rolování.
+         Kdyby JS nefungoval, třída se nepřidá a všechno zůstane normálně vidět. -->
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body>
+    <!-- odkaz pro klávesnici/čtečky – objeví se až po stisku Tab -->
+    <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+    <!-- Pozadí celé stránky: mřížka, tři barevné „mlhoviny“, které se pomalu pohybují,
+         a světlo, které jde za myší (pozici myši posílá JS, část 11).
+         Je to position: fixed, takže zůstává na místě a obsah po něm jede.
+         Jen ozdoba → aria-hidden -->
+    <div class="bg-fx" id="bg-fx" aria-hidden="true">
+        <span></span><span></span><span></span>
+    </div>
+
+    <!-- ================= HLAVIČKA ================= -->
+    <!-- id="header" potřebuje JS (přidává stín, když se roluje) -->
+    <header class="header" id="header">
+        <a class="brand" href="#uvod" aria-label="Vidíš víc – úvod">
+            <img src="img/logo.svg" alt="" width="38" height="38">
+            <span class="brand-text">VIDÍŠ <b>VÍC</b></span>
+        </a>
+
+        <!-- navigace – href="#neco" skočí na sekci se stejným id -->
+        <nav class="navbar" id="main-navigation" aria-label="Hlavní navigace">
+            <ul class="nav-links">
+                <li><a href="#uvod">Úvod</a></li>
+                <li><a href="#technologie">Technologie</a></li>
+                <li><a href="#srovnani">Srovnání</a></li>
+                <li><a href="#hry">Hry</a></li>
+                <li><a href="#poradce">Poradce</a></li>
+                <li><a href="#jak-zacit">Jak začít</a></li>
+                <li><a href="#podpora">Podpora</a></li>
+            </ul>
+        </nav>
+
+        <!-- hamburger – vidět jen na mobilu, ovládá ho script.js (část 1) -->
+        <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" aria-label="Otevřít navigaci">
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- ================= OBSAH ================= -->
+    <!-- sekce jdou podle modelu STDC: SEE → THINK → DO → CARE -->
+    <main id="obsah">
+
+        <!-- ---------- ÚVOD (SEE) ---------- -->
+        <!-- cíl: zaujmout hned na první pohled -->
+        <section class="hero" id="uvod" aria-labelledby="hero-title">
+            <!-- tři světelné paprsky přes pozadí, animuje je CSS (@keyframes paprsek) -->
+            <div class="hero-beams" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </div>
+
+            <div class="hero-content">
+                <p class="chip">SEE · KAMPAŇ PRO HRÁČE</p>
+                <h1 id="hero-title">Vidíš víc.<br><span>Hraješ naplno.</span></h1>
+                <p class="hero-copy">Hezčí světlo, víc FPS a menší zpoždění. Tady zjistíš, co přesně umí karty GeForce RTX a jestli ti to ve hrách vůbec k něčemu bude.</p>
+
+                <!-- tři „štítky“ s technologiemi, odkazují rovnou do sekce technologií -->
+                <ul class="hero-pills" aria-label="Technologie">
+                    <li><a href="#technologie">Ray Tracing</a></li>
+                    <li><a href="#technologie">DLSS</a></li>
+                    <li><a href="#technologie">Reflex</a></li>
+                </ul>
+
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#technologie">Objevit technologii</a>
+                    <a class="text-link" href="#poradce">Jakou RTX potřebuji? <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+
+            <!-- logo kampaně vpravo, na mobilu se schová (málo místa) -->
+            <img class="hero-symbol" src="img/logo-tmave-pozadi.svg" alt="" width="160" height="160">
+
+            <!-- šipka dolů, jemně poskakuje (animace v CSS) -->
+            <a class="scroll-hint" href="#technologie" aria-label="Posunout na další sekci">
+                <span aria-hidden="true">↓</span>
+            </a>
+        </section>
+
+        <!-- Běžící pruh s textem pod úvodem. Text je v něm 2×, aby animace mohla jet
+             dokola bez mezery (posune se o polovinu a začne znovu).
+             aria-hidden: je to jen ozdoba, čtečka by to četla zbytečně dvakrát -->
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-track">
+                <span>RAY TRACING</span><span>DLSS</span><span>REFLEX</span><span>4K</span><span>144 Hz</span><span>VIDÍŠ VÍC</span>
+                <span>RAY TRACING</span><span>DLSS</span><span>REFLEX</span><span>4K</span><span>144 Hz</span><span>VIDÍŠ VÍC</span>
+            </div>
+        </div>
+
+        <!-- ---------- TECHNOLOGIE (THINK) ---------- -->
+        <!-- cíl: vysvětlit, co ty technologie dělají -->
+        <section class="section" id="technologie" aria-labelledby="tech-title">
+            <!-- třída "reveal" = prvek se při rolování plynule objeví (script.js, část 8) -->
+            <header class="section-heading reveal">
+                <p class="chip">THINK · CO JE POD KAPOTOU</p>
+                <h2 id="tech-title">Tři technologie, které stojí za to znát</h2>
+                <p>Každá řeší něco jiného. Jedna dělá hezčí obraz, druhá přidává FPS a třetí zkracuje zpoždění. Klikni na záložku.</p>
+            </header>
+
+            <!-- Záložky. Přepíná je script.js (část 2).
+                 aria-controls u tlačítka = id panelu, který k němu patří -->
+            <div class="tabs reveal" id="tabs">
+                <div class="tab-list" role="tablist" aria-label="Technologie GeForce RTX">
+                    <button class="tab is-active" role="tab" id="tab-rt" aria-controls="panel-rt" aria-selected="true" data-tab="rt">Ray Tracing</button>
+                    <button class="tab" role="tab" id="tab-dlss" aria-controls="panel-dlss" aria-selected="false" data-tab="dlss" tabindex="-1">DLSS</button>
+                    <button class="tab" role="tab" id="tab-reflex" aria-controls="panel-reflex" aria-selected="false" data-tab="reflex" tabindex="-1">Reflex</button>
+                </div>
+
+                <!-- panel 1 je vidět hned, další dva mají "hidden" -->
+                <article class="tab-panel is-active" role="tabpanel" id="panel-rt" aria-labelledby="tab-rt">
+                    <div>
+                        <h3>Ray Tracing – světlo jako ve skutečnosti</h3>
+                        <p>Hra počítá, jak se světlo opravdu odráží a kde vzniká stín. Nejvíc je to vidět na odrazech ve výlohách, na kalužích nebo v tmavých místnostech.</p>
+                        <p class="panel-note"><strong>Pro koho:</strong> hlavně na příběhovky, kde chceš atmosféru a nevadí ti pár FPS dolů.</p>
+                        <!-- meter = pruh s hodnotou od min do max (tady 0–5) -->
+                        <ul class="meters" aria-label="Přínosy technologie">
+                            <li><span>Obraz</span><meter min="0" max="5" value="5">5 z 5</meter></li>
+                            <li><span>Výkon</span><meter min="0" max="5" value="2">2 z 5</meter></li>
+                            <li><span>Odezva</span><meter min="0" max="5" value="1">1 z 5</meter></li>
+                        </ul>
+                    </div>
+                    <!-- obrázek s vysvětlením technologie (SVG v img/) -->
+                    <img class="panel-image" src="img/tech-ray-tracing.svg" alt="Schéma: paprsky ze světla dopadají na kouli, odrážejí se od podlahy a vzniká stín." width="400" height="240">
+                </article>
+
+                <article class="tab-panel" role="tabpanel" id="panel-dlss" aria-labelledby="tab-dlss" hidden>
+                    <div>
+                        <h3>DLSS – víc FPS díky AI</h3>
+                        <p>Hra se vykreslí v nižším rozlišení a umělá inteligence obraz dopočítá. Výsledek vypadá skoro stejně ostře, ale FPS jsou výrazně vyšší.</p>
+                        <p class="panel-note"><strong>Pro koho:</strong> pro každého, kdo hraje v 1440p nebo 4K, nebo si zapnul Ray Tracing.</p>
+                        <ul class="meters" aria-label="Přínosy technologie">
+                            <li><span>Obraz</span><meter min="0" max="5" value="4">4 z 5</meter></li>
+                            <li><span>Výkon</span><meter min="0" max="5" value="5">5 z 5</meter></li>
+                            <li><span>Odezva</span><meter min="0" max="5" value="3">3 z 5</meter></li>
+                        </ul>
+                    </div>
+                    <img class="panel-image" src="img/tech-dlss.svg" alt="Schéma: kostičkovaný obrázek v nižším rozlišení AI dopočítá na hladký a ostrý obrázek." width="400" height="240" loading="lazy">
+                </article>
+
+                <article class="tab-panel" role="tabpanel" id="panel-reflex" aria-labelledby="tab-reflex" hidden>
+                    <div>
+                        <h3>NVIDIA Reflex – rychlejší reakce</h3>
+                        <p>Zkracuje dobu mezi kliknutím myší a tím, co uvidíš na monitoru. Rozdíl poznáš hlavně ve střílečkách, kde rozhoduje, kdo vystřelí dřív.</p>
+                        <p class="panel-note"><strong>Pro koho:</strong> pro soutěžní hráče, třeba v CS2, Valorantu nebo Fortnite.</p>
+                        <ul class="meters" aria-label="Přínosy technologie">
+                            <li><span>Obraz</span><meter min="0" max="5" value="1">1 z 5</meter></li>
+                            <li><span>Výkon</span><meter min="0" max="5" value="2">2 z 5</meter></li>
+                            <li><span>Odezva</span><meter min="0" max="5" value="5">5 z 5</meter></li>
+                        </ul>
+                    </div>
+                    <img class="panel-image" src="img/tech-reflex.svg" alt="Schéma: zaměřovač a dva pruhy – se zapnutým Reflexem je zpoždění mezi klikem a akcí kratší." width="400" height="240" loading="lazy">
+                </article>
+            </div>
+            <p class="small">Hodnocení v pruzích je zjednodušené, slouží jen pro představu.</p>
+        </section>
+
+        <!-- ---------- SROVNÁNÍ (THINK) ---------- -->
+        <!-- Posuvník mění CSS proměnnou --pozice (script.js, část 5)
+             a CSS podle ní ořízne horní obrázek pomocí clip-path -->
+        <section class="section section-alt" id="srovnani" aria-labelledby="compare-title">
+            <header class="section-heading reveal">
+                <p class="chip">THINK · POROVNEJ SÁM</p>
+                <h2 id="compare-title">Posuň a uvidíš rozdíl</h2>
+                <p>Vlevo je scéna bez Ray Tracingu, vpravo s ním. Chyť posuvník a sleduj hlavně světla a odrazy na silnici.</p>
+            </header>
+
+            <!-- obě scény leží přes sebe (position: absolute), je to jen ozdoba → aria-hidden -->
+            <div class="compare reveal" id="compare">
+                <!-- spodní vrstva = bez RTX -->
+                <div class="compare-scene compare-off" aria-hidden="true">
+                    <span class="compare-label compare-label-left">BEZ RTX</span>
+                </div>
+                <!-- horní vrstva = s RTX, je vidět jen napravo od čáry -->
+                <div class="compare-scene compare-on" aria-hidden="true">
+                    <span class="compare-label compare-label-right">S RTX</span>
+                </div>
+                <!-- dělicí čára s kulatým „úchytem“ uprostřed -->
+                <div class="compare-line" aria-hidden="true"><span>↔</span></div>
+            </div>
+
+            <!-- range vrací číslo 0–100, to se použije jako procenta šířky -->
+            <label class="compare-range-label" for="compare-range">Posuvník srovnání</label>
+            <input class="compare-range" id="compare-range" type="range" min="0" max="100" value="50">
+            <p class="small">Scéna je ilustrace nakreslená v CSS, ne snímek ze skutečné hry.</p>
+        </section>
+
+        <!-- ---------- HRY (THINK) ---------- -->
+        <section class="section" id="hry" aria-labelledby="games-title">
+            <header class="section-heading reveal">
+                <p class="chip">THINK · V PRAXI</p>
+                <h2 id="games-title">Hry, kde je RTX opravdu vidět</h2>
+                <p>Na těchhle třech hrách se technologie RTX ukazují asi nejčastěji.</p>
+            </header>
+
+            <!-- Karty her: obrázek nahoře, text dole. Mřížka v CSS (Grid).
+                 Ve výchozím stavu se ukáže SVG ilustrace (src).
+                 data-foto = cesta ke skutečnému screenshotu ze hry. Když ten soubor
+                 ve složce img/hry/ existuje, JS (část 10) ilustraci vymění za fotku
+                 a do rohu doplní zdroj z data-zdroj. Když neexistuje, zůstane ilustrace. -->
+            <div class="card-grid">
+                <article class="card reveal">
+                    <!-- obal obrázku kvůli efektu přiblížení při najetí myší (overflow: hidden) -->
+                    <div class="card-image">
+                        <img src="img/hra-neonove-mesto.svg" data-foto="img/hry/cyberpunk-2077.jpg" data-zdroj="© CD PROJEKT RED" alt="Cyberpunk 2077 – noční neonové město s odrazy na mokré silnici." width="400" height="240" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">SCI-FI / AKCE</span>
+                        <h3>Cyberpunk 2077</h3>
+                        <p>Noční město plné neonů a mokrých ulic. S path tracingem tu každá reklama svítí a odráží se tak, jak má.</p>
+                        <!-- seznam technologií, které hra podporuje -->
+                        <ul class="card-tech" aria-label="Podporované technologie">
+                            <li>Path tracing</li><li>DLSS</li><li>Reflex</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="card reveal">
+                    <div class="card-image">
+                        <img src="img/hra-temny-les.svg" data-foto="img/hry/alan-wake-2.jpg" data-zdroj="© Remedy Entertainment" alt="Alan Wake 2 – temný les v mlze, který prořezává světlo baterky." width="400" height="240" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">HOROR / PŘÍBĚH</span>
+                        <h3>Alan Wake 2</h3>
+                        <p>Horor, kde hraje hlavní roli tma a baterka. Díky přesným stínům je les mnohem strašidelnější.</p>
+                        <ul class="card-tech" aria-label="Podporované technologie">
+                            <li>Path tracing</li><li>DLSS</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="card reveal">
+                    <div class="card-image">
+                        <img src="img/hra-hrad.svg" data-foto="img/hry/hogwarts-legacy.jpg" data-zdroj="© Warner Bros. Games" alt="Hogwarts Legacy – hrad na kopci v noci s rozsvícenými okny." width="400" height="240" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">FANTASY / RPG</span>
+                        <h3>Hogwarts Legacy</h3>
+                        <p>Obrovský hrad a okolí plné detailů. Ray Tracing přidává odrazy a světlo, DLSS pomáhá udržet plynulý obraz.</p>
+                        <ul class="card-tech" aria-label="Podporované technologie">
+                            <li>Ray Tracing</li><li>DLSS</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+            <p class="small">Obrázky bez uvedeného zdroje jsou ilustrace vytvořené v SVG pro tento projekt. Obrázky s uvedeným zdrojem jsou snímky ze her a patří jejich autorům, použité jsou jen pro školní účely.</p>
+        </section>
+
+        <!-- ---------- SLOVNÍČEK (THINK) ---------- -->
+        <section class="section section-alt" id="slovnicek" aria-labelledby="glossary-title">
+            <header class="section-heading reveal">
+                <p class="chip">THINK · SLOVNÍČEK</p>
+                <h2 id="glossary-title">Pojmy, které se hodí znát</h2>
+                <p>Když čteš recenze grafických karet, narazíš na tyhle zkratky pořád dokola.</p>
+            </header>
+
+            <!-- dl = seznam definic, dt = pojem, dd = vysvětlení.
+                 div kolem dvojice je povolený, díky němu jde udělat mřížka -->
+            <dl class="glossary">
+                <div class="reveal">
+                    <dt>FPS</dt>
+                    <dd>Počet snímků za sekundu. Čím víc, tím plynulejší pohyb.</dd>
+                </div>
+                <div class="reveal">
+                    <dt>Latence</dt>
+                    <dd>Zpoždění mezi kliknutím a reakcí na obrazovce. Čím menší, tím líp.</dd>
+                </div>
+                <div class="reveal">
+                    <dt>Rozlišení</dt>
+                    <dd>Počet bodů obrazu, třeba 1920 × 1080 (Full HD). Vyšší rozlišení je ostřejší, ale pro kartu náročnější.</dd>
+                </div>
+                <div class="reveal">
+                    <dt>Obnovovací frekvence</dt>
+                    <dd>Kolikrát za sekundu monitor překreslí obraz (v Hz). Monitor se 144 Hz ukáže maximálně 144 FPS.</dd>
+                </div>
+                <div class="reveal">
+                    <dt>Upscaling</dt>
+                    <dd>Hra se vykreslí v menším rozlišení a algoritmus obraz dopočítá do většího. Přesně tohle dělá DLSS.</dd>
+                </div>
+                <div class="reveal">
+                    <dt>RT a Tensor jádra</dt>
+                    <dd>Speciální části čipu v kartách RTX. RT jádra počítají paprsky světla, Tensor jádra umělou inteligenci.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- ---------- PORADCE (DO) ---------- -->
+        <!-- hlavní funkční prvek webu, logika je v script.js (část 3) -->
+        <section class="section" id="poradce" aria-labelledby="advisor-title">
+            <header class="section-heading reveal">
+                <p class="chip">DO · UDĚLEJ KROK</p>
+                <h2 id="advisor-title">Poradce: jaká RTX je pro tebe?</h2>
+                <p>Vyber, v jakém rozlišení hraješ a co hraješ nejčastěji. Poradce ti řekne, jakou třídu karty hledat.</p>
+            </header>
+
+            <div class="advisor reveal">
+                <!-- novalidate = vypne kontrolu prohlížeče, kontrolu dělá JS -->
+                <form class="advisor-form" id="advisor-form" novalidate>
+                    <label for="resolution">V jakém rozlišení hraješ?</label>
+                    <select id="resolution" name="resolution" required>
+                        <option value="">Vyber rozlišení…</option>
+                        <option value="0">Full HD (1080p)</option>
+                        <option value="1">QHD (1440p)</option>
+                        <option value="2">4K</option>
+                    </select>
+
+                    <label for="style">Co nejraději hraješ?</label>
+                    <select id="style" name="style" required>
+                        <option value="">Vyber styl hraní…</option>
+                        <option value="0">Soutěžní hry a střílečky</option>
+                        <option value="1">Příběhové hry</option>
+                        <option value="2">Maximální detaily s Ray Tracingem</option>
+                    </select>
+
+                    <button class="button button-primary" type="submit">Doporučit kartu</button>
+                </form>
+
+                <!-- sem JS vypíše výsledek. aria-live = čtečka změnu přečte nahlas -->
+                <div class="advisor-result" id="advisor-result" aria-live="polite">
+                    <p class="result-placeholder">Tady se zobrazí doporučení.</p>
+                </div>
+            </div>
+            <p class="small">Doporučení je jen orientační. Konkrétní modely a ceny najdeš na <a href="https://www.nvidia.com/cs-cz/geforce/" target="_blank" rel="noopener noreferrer">oficiálním webu GeForce</a>.</p>
+        </section>
+
+        <!-- ---------- JAK ZAČÍT (DO) ---------- -->
+        <!-- čísla kroků (01, 02, 03) nejsou v HTML, dopisuje je CSS přes counter -->
+        <section class="section section-alt" id="jak-zacit" aria-labelledby="steps-title">
+            <header class="section-heading reveal">
+                <p class="chip">DO · TŘI KROKY</p>
+                <h2 id="steps-title">Jak začít s RTX</h2>
+                <p>Od výběru karty až k první hře se zapnutým DLSS.</p>
+            </header>
+
+            <!-- ol, protože tady záleží na pořadí -->
+            <ol class="steps">
+                <li class="reveal">
+                    <h3>Vyber třídu karty</h3>
+                    <p>Zkus <a href="#poradce">poradce</a> výš na stránce a zjisti, jaká třída sedí na tvoje rozlišení a hry.</p>
+                </li>
+                <li class="reveal">
+                    <h3>Nainstaluj ovladače</h3>
+                    <p>Stáhni aktuální ovladače nebo aplikaci NVIDIA App, která je pak aktualizuje sama.</p>
+                </li>
+                <li class="reveal">
+                    <h3>Zapni technologie ve hře</h3>
+                    <p>V nastavení grafiky najdi DLSS, Reflex nebo Ray Tracing a zapni to, co se hodí k tomu, co hraješ.</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ---------- CHECKLIST (CARE) ---------- -->
+        <!-- zaškrtnuté položky počítá script.js (část 6) -->
+        <section class="section" id="tipy" aria-labelledby="tips-title">
+            <header class="section-heading reveal">
+                <p class="chip">CARE · VYLAĎ SVOU SESTAVU</p>
+                <h2 id="tips-title">Checklist pro lepší výkon</h2>
+                <p>Pár věcí, na které se často zapomíná. Zaškrtni, co už máš hotové.</p>
+            </header>
+
+            <div class="checklist-box reveal">
+                <!-- checkbox je uvnitř labelu → dá se kliknout na celý řádek -->
+                <ul class="checklist" id="checklist">
+                    <li>
+                        <label>
+                            <input type="checkbox">
+                            <span><strong>Aktualizuj ovladače</strong> Nové ovladače často přidávají výkon v nových hrách.</span>
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox">
+                            <span><strong>Zkontroluj Hz monitoru</strong> Ve Windows se podívej, jestli monitor se 144 Hz opravdu běží na 144 Hz, a ne na 60 Hz.</span>
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox">
+                            <span><strong>Monitor zapoj do grafiky</strong> Kabel patří do výstupu na grafické kartě, ne do základní desky. Častá chyba.</span>
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox">
+                            <span><strong>Zavři programy na pozadí</strong> Prohlížeč se třiceti záložkami si taky bere výkon.</span>
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox">
+                            <span><strong>Vyčisti PC od prachu</strong> Chladnější karta vydrží běžet na vyšší výkon déle.</span>
+                        </label>
+                    </li>
+                </ul>
+
+                <!-- stav: text + pruh progress, obojí mění JS -->
+                <div class="checklist-status">
+                    <p id="checklist-progress" aria-live="polite">Hotovo 0 z 5</p>
+                    <progress id="checklist-bar" max="5" value="0">0 z 5</progress>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------- PODPORA (CARE) ---------- -->
+        <section class="section section-alt" id="podpora" aria-labelledby="care-title">
+            <header class="section-heading reveal">
+                <p class="chip">CARE · JSME TU PRO TEBE</p>
+                <h2 id="care-title">Podpora a novinky</h2>
+                <p>Koupí karty to nekončí. Tady najdeš odpovědi na časté otázky a můžeš se přihlásit k odběru novinek.</p>
+            </header>
+
+            <div class="care-grid">
+                <!-- details/summary se rozbaluje samo, bez JS -->
+                <div class="faq reveal">
+                    <h3>Časté otázky</h3>
+                    <details>
+                        <summary>Potřebuju na DLSS kartu RTX?</summary>
+                        <p>Ano. DLSS běží na Tensor jádrech a ta mají jen karty GeForce RTX.</p>
+                    </details>
+                    <details>
+                        <summary>Zpomalí Ray Tracing moji hru?</summary>
+                        <p>Většinou ano, FPS klesnou. Proto se Ray Tracing skoro vždycky zapíná spolu s DLSS, které FPS zase zvedne.</p>
+                    </details>
+                    <details>
+                        <summary>Kde najdu aktuální ovladače?</summary>
+                        <p>Na webu NVIDIA v sekci <a href="https://www.nvidia.com/cs-cz/drivers/" target="_blank" rel="noopener noreferrer">Ovladače</a>, nebo je stáhne aplikace NVIDIA App.</p>
+                    </details>
+                    <details>
+                        <summary>Musím zapnout všechno najednou?</summary>
+                        <p>Ne, každá technologie se zapíná zvlášť v nastavení hry. Do stříleček se hodí hlavně Reflex, do příběhovek Ray Tracing s DLSS.</p>
+                    </details>
+                    <details>
+                        <summary>Mají DLSS a Ray Tracing všechny hry?</summary>
+                        <p>Nemají, záleží na konkrétní hře. Když to hra podporuje, najdeš to v nastavení grafiky.</p>
+                    </details>
+                </div>
+
+                <!-- newsletter – jen ukázka, nic se neodesílá. Kontrola e-mailu v JS (část 4) -->
+                <form class="newsletter reveal" id="newsletter-form" novalidate>
+                    <h3>Newsletter</h3>
+                    <p>Tipy na nastavení her a novinky o technologiích. Jen ukázkový formulář, nic se nikam neposílá.</p>
+                    <label for="email">E-mail</label>
+                    <input id="email" name="email" type="email" placeholder="jmeno@example.cz" autocomplete="email" required>
+                    <button class="button button-primary" type="submit">Přihlásit se</button>
+                    <p class="form-message" id="newsletter-message" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PATIČKA ================= -->
+    <footer class="footer">
+        <div class="footer-brand">
+            <img src="img/logo.svg" alt="" width="28" height="28">
+            <span>VIDÍŠ VÍC</span>
+        </div>
+        <p>Školní projekt • Bořek Franek • Střední škola Jablunkov • 2026/27</p>
+        <!-- upozornění, že to není oficiální web NVIDIA -->
+        <p class="legal">Nejde o oficiální materiál NVIDIA. NVIDIA, GeForce a RTX jsou ochranné známky společnosti NVIDIA Corporation. Logo „Vidíš víc“ je vlastní studentský návrh. <a href="https://www.nvidia.com/cs-cz/geforce/" target="_blank" rel="noopener noreferrer">Oficiální web GeForce ↗</a></p>
+    </footer>
+
+    <!-- tlačítko nahoru – je to normální odkaz na #uvod, takže funguje i bez JS.
+         JS ho jen ukáže, když sjedeš níž (část 7) -->
+    <a class="to-top" id="to-top" href="#uvod" aria-label="Zpět nahoru">↑</a>
+
+    <!-- skript až na konci, aby už existovaly všechny prvky, se kterými pracuje -->
+    <script src="js/script.js"></script>
+</body>
+</html>
