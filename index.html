@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="cs">
+<!-- =====================================================================
+     NVIDIA GeForce RTX – školní návrh komunikace (maturitní práce, Bořek Franek, 2026/27)
+     Verze 5.1 (18. 12. 2026): web rozdělený na pět samostatných stránek
+     podle fází modelu STDC, animace při posunu a rozbalování.
+     Tato stránka: index.html
+     ===================================================================== -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="NVIDIA GeForce RTX – školní návrh rebrandingu komunikace řady GeForce RTX (Ray Tracing, DLSS, Reflex).">
+    <meta name="theme-color" content="#0E120E">
+    <title>NVIDIA GeForce RTX | školní projekt</title>
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+    <!-- Písma jsou uložena přímo na serveru (složka fonts), licence SIL OFL -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+    <!-- ============ HLAVIČKA A NAVIGACE (stejná na všech stránkách) ============ -->
+    <header class="header">
+        <div class="wrap header-inner">
+            <a class="brand" href="index.html" aria-label="NVIDIA GeForce RTX – úvodní stránka">
+                <img src="img/logo.svg" alt="" width="36" height="36">
+                <span class="brand-text">
+                    <span class="brand-name">NVIDIA</span>
+                    <span class="brand-tag">GEFORCE RTX // SPIS</span>
+                </span>
+            </a>
+
+            <!-- Každý odkaz vede na samostatnou stránku. Aktuální stránka má aria-current="page" -->
+            <nav class="navbar" id="main-navigation" aria-label="Kapitoly spisu">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="is-current" aria-current="page">01 SEE <span class="nav-name">Úvod</span></a></li>
+                    <li><a href="technologie.html">02 THINK <span class="nav-name">Technologie</span></a></li>
+                    <li><a href="hry.html">03 THINK <span class="nav-name">Hry</span></a></li>
+                    <li><a href="poradce.html">04 DO <span class="nav-name">Poradce</span></a></li>
+                    <li><a href="podpora.html">05 CARE <span class="nav-name">Podpora</span></a></li>
+                </ul>
+            </nav>
+
+            <a class="button button-primary button-small header-cta" href="poradce.html">Poradce RTX</a>
+
+            <!-- Tlačítko menu se zobrazí jen na mobilu -->
+            <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" aria-label="Otevřít navigaci">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="obsah">
+        <!-- ============ KAPITOLA 01 · SEE: zaujmout ============ -->
+        <section class="section hero" id="uvod" aria-labelledby="hero-title">
+            <div class="wrap">
+                <div class="hero-grid">
+                    <div class="hero-content reveal">
+                        <p class="chip"><i class="square" aria-hidden="true"></i> KAPITOLA 01 SEE</p>
+                        <p class="hero-brand label green">NVIDIA GEFORCE RTX // KAMPAŇ</p>
+                        <h1 id="hero-title">NVIDIA GeForce RTX. Grafika bez zkratek.</h1>
+                        <p class="lead">NVIDIA vysvětluje herní řadu GeForce RTX jednou jednoduchou rovnicí místo složitých grafických zkratek. Méně marketingu, víc toho, co je ve hře opravdu poznat.</p>
+
+                        <!-- Rámeček s rovnicí: značka RTX rozepsaná na tři technologie -->
+                        <div class="formula corners">
+                            <p class="label">ZÁKLADNÍ ROVNICE KOMUNIKACE</p>
+                            <p class="formula-text">RTX = RT + DLSS + REFLEX</p>
+                        </div>
+
+                        <div class="hero-actions">
+                            <a class="button button-primary" href="technologie.html">Prozkoumat technologie <span aria-hidden="true">→</span></a>
+                            <a class="button button-secondary" href="poradce.html">Jakou RTX potřebuji?</a>
+                        </div>
+                    </div>
+
+                    <!-- Pravý panel: koncept grafické karty (obrázek vygenerovaný v Google Stitch) -->
+                    <figure class="panel corners corners-lg hero-panel reveal">
+                        <figcaption class="panel-head"><span>OBR. 01 // KONCEPT HARDWARE</span><span class="green">DUAL-FAN // LED</span></figcaption>
+                        <div class="panel-media">
+                            <img src="img/stitch-gpu.jpg" alt="Ilustrace fiktivní grafické karty se dvěma ventilátory a zeleným světelným pruhem." width="512" height="286">
+                        </div>
+                        <p class="panel-foot"><span>FIKTIVNÍ MODEL, NE SKUTEČNÝ PRODUKT</span><span class="white">REV. 2026</span></p>
+                    </figure>
+                </div>
+
+                <!-- Čtyři číselné dlaždice. Údaje označené * jsou z oficiálních stránek NVIDIA -->
+                <ul class="stats" aria-label="Hlavní přínosy">
+                    <li class="corners reveal"><span class="label">PILÍŘE KOMUNIKACE</span><strong class="green">3 technologie</strong><span class="note">Ray Tracing, DLSS a Reflex</span></li>
+                    <li class="corners reveal"><span class="label">HRY A APLIKACE</span><strong>1000+ titulů*</strong><span class="note">s podporou technologií RTX</span></li>
+                    <li class="corners reveal"><span class="label">SYSTÉMOVÁ ODEZVA</span><strong class="green">až −50 %*</strong><span class="note">s technologií NVIDIA Reflex</span></li>
+                    <li class="corners reveal"><span class="label">VÝBĚR KARTY</span><strong>2 kroky</strong><span class="note">rozlišení a styl hraní určí třídu</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ROZCESTNÍK: karty vedou na čtyři další stránky (kapitoly) -->
+        <section class="section hub" aria-labelledby="hub-title">
+            <div class="wrap">
+                <header class="section-heading reveal">
+                    <p class="label green">OBSAH SPISU</p>
+                    <h2 id="hub-title">Čtyři kapitoly, jedna cesta</h2>
+                    <p class="section-note">Každá kapitola má vlastní stránku. Cesta vede od pochopení technologií až k výběru karty.</p>
+                </header>
+                <div class="hub-grid">
+                    <a class="hub-card panel corners reveal" href="technologie.html">
+                        <img src="img/stitch-ulice-rt.jpg" alt="" width="512" height="286" loading="lazy">
+                        <span class="label green">02 THINK</span>
+                        <strong>Technologie</strong>
+                        <span class="hub-text">Záložky, posuvník před a po a matice přínosů.</span>
+                        <span class="hub-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="hub-card panel corners reveal" href="hry.html">
+                        <img src="img/stitch-kyberpunk.jpg" alt="" width="512" height="286" loading="lazy">
+                        <span class="label green">03 THINK</span>
+                        <strong>Hry</strong>
+                        <span class="hub-text">Tři herní scénáře a technologie, které v nich vyniknou.</span>
+                        <span class="hub-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="hub-card panel corners reveal" href="poradce.html">
+                        <img src="img/stitch-gpu.jpg" alt="" width="512" height="286" loading="lazy">
+                        <span class="label green">04 DO</span>
+                        <strong>Poradce</strong>
+                        <span class="hub-text">Dvě otázky a doporučená třída karty.</span>
+                        <span class="hub-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="hub-card panel corners reveal" href="podpora.html">
+                        <img src="img/stitch-okruh.jpg" alt="" width="512" height="286" loading="lazy">
+                        <span class="label green">05 CARE</span>
+                        <strong>Podpora</strong>
+                        <span class="hub-text">Časté dotazy a odběr novinek.</span>
+                        <span class="hub-arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Přechod na předchozí a další kapitolu spisu -->
+        <nav class="pager wrap reveal" aria-label="Další kapitoly">
+            <span></span>
+            <a class="pager-link pager-next" href="technologie.html"><span class="label">DALŠÍ KAPITOLA →</span><strong>02 THINK — Technologie</strong></a>
+        </nav>
+    </main>
+
+    <!-- ============ PATIČKA (stejná na všech stránkách) ============ -->
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer-cols">
+                <div class="footer-brand">
+                    <p class="brand"><img src="img/logo.svg" alt="" width="32" height="32"><span class="brand-name">NVIDIA</span></p>
+                    <p>Školní návrh evolučního rebrandingu komunikace herní řady NVIDIA GeForce RTX. Neoficiální projekt.</p>
+                </div>
+                <div>
+                    <p class="label">KAPITOLY</p>
+                    <ul>
+                        <li><a href="index.html">01 SEE — Úvod</a></li>
+                        <li><a href="technologie.html">02 THINK — Technologie</a></li>
+                        <li><a href="hry.html">03 THINK — Hry</a></li>
+                        <li><a href="poradce.html">04 DO — Poradce</a></li>
+                        <li><a href="podpora.html">05 CARE — Podpora</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="label">ROVNICE RTX</p>
+                    <ul>
+                        <li><a href="https://www.nvidia.com/en-us/geforce/rtx/" target="_blank" rel="noopener noreferrer">RT — Ray Tracing ↗</a></li>
+                        <li><a href="https://www.nvidia.com/en-eu/geforce/technologies/dlss/" target="_blank" rel="noopener noreferrer">DLSS — AI rekonstrukce ↗</a></li>
+                        <li><a href="https://www.nvidia.com/en-us/geforce/news/reflex-2-even-lower-latency-gameplay-with-frame-warp/" target="_blank" rel="noopener noreferrer">REFLEX — nízká odezva ↗</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="label">STAV PROJEKTU</p>
+                    <p>Školní projekt, neoficiální materiál. Symbol Paprsek je vlastní návrh, nejde o oficiální logo NVIDIA.</p>
+                    <p class="small">Ilustrace: Google Stitch.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>NVIDIA GEFORCE RTX // TECHNICKÝ SPIS 2026 · Bořek Franek · Střední škola Jablunkov · 2026/27</p>
+                <p class="legal">* Údaje podle oficiálních stránek NVIDIA. NVIDIA, GeForce a RTX jsou ochranné známky společnosti NVIDIA Corporation.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
